@@ -1,7 +1,7 @@
 package com.example.currencygo.ui
 
-// these are the routes for each screen in the app
-// im using these strings to navigate between screens
+//these are the routes for each screen in the app
+//im using these strings to navigate between screens
 object Routes {
     const val CONVERTER = "converter"
     const val CURRENCY_LIST = "currency_list"

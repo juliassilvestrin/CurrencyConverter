@@ -9,21 +9,19 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
 //this is the api service that fetches exchange rates from the internet
-//using ktor to make http requests
+// setting up ktor client to talk to the internet
 class CurrencyApiService {
-
-    //setting up the ktor client with json parsing
-    //ignoreunknownkeys means if the api sends extra stuff i dont care about, ignore it
     private val client = HttpClient(Android) {
         install(ContentNegotiation) {
             json(Json {
-                ignoreUnknownKeys = true
+                ignoreUnknownKeys = true //ignore extra api stuff
             })
         }
     }
 
-    //this function calls the api and gets the latest exchange rates
-    //base is the currency I want to compare against (like USD)
+    //actual api call
+    //base is the currency i want to compare like usd
+    //convert to obj
     suspend fun getLatestRates(base: String = "USD"): ExchangeRateResponse {
         val url = "https://api.frankfurter.dev/v1/latest?base=$base"
         return client.get(url).body()
@@ -31,7 +29,7 @@ class CurrencyApiService {
 }
 
 //this maps currency codes to their full names
-//the api doesnt give the names so i had to hardcode them aaaa
+//the api doesnt give the names so i had to hardcode them (ai helped with this)
 val currencyNames = mapOf(
     "USD" to "US Dollar",
     "EUR" to "Euro",
@@ -67,7 +65,7 @@ val currencyNames = mapOf(
     "BGN" to "Bulgarian Lev"
 )
 
-// this maps currency codes to country codes for flag images
+// currency codes for the flags
 // using flagcdn.com to get flag images
 val currencyToCountry = mapOf(
     "USD" to "us",

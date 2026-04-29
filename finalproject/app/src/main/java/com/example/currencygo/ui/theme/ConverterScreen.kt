@@ -14,10 +14,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// this is the main converter screen where users convert between currencies
-// basically the home screen of the app
+//this is the main converter screen where users convert between currencies
+//basically the home screen of the app
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable
+@Composable //data and callbacks recieved (mainact)
 fun ConverterScreen(
     currencies: List<com.example.currencygo.data.Currency>,
     fromCurrency: String,
@@ -35,7 +35,7 @@ fun ConverterScreen(
     var fromExpanded by remember { mutableStateOf(false) }
     var toExpanded by remember { mutableStateOf(false) }
 
-    // green color for accents
+    //green color
     val accentGreen = Color(0xFF2E7D32)
 
     Column(
@@ -45,14 +45,14 @@ fun ConverterScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // title at the top
+        //title at the top
         Text(
             text = "Currency Converter",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold
         )
 
-        // subtitle with tagline
+        //subtitle
         Text(
             text = "Fast and easy conversions",
             fontSize = 14.sp,
@@ -60,7 +60,7 @@ fun ConverterScreen(
             modifier = Modifier.padding(bottom = 24.dp)
         )
 
-        // wrap everything in a card for better look
+        //wrap everything in a card so it looks better
         Card(
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -68,7 +68,7 @@ fun ConverterScreen(
                 modifier = Modifier.padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // this is where the user types in how much money they want to convert
+                //this is where the user types in how much money they want to convert
                 OutlinedTextField(
                     value = amount,
                     onValueChange = onAmountChange,
@@ -79,7 +79,7 @@ fun ConverterScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // dropdown for picking which currency to convert FROM
+                //dropdown for picking which currency to convert from
                 ExposedDropdownMenuBox(
                     expanded = fromExpanded,
                     onExpandedChange = { fromExpanded = it }
@@ -98,7 +98,7 @@ fun ConverterScreen(
                         expanded = fromExpanded,
                         onDismissRequest = { fromExpanded = false }
                     ) {
-                        // loop through all currencies and show them in the dropdown
+                        //loop through all currencies and show them in the dropdown
                         currencies.forEach { currency ->
                             DropdownMenuItem(
                                 text = { Text("${currency.code} - ${currency.name}") },
@@ -111,7 +111,7 @@ fun ConverterScreen(
                     }
                 }
 
-                // swap button so people can switch the order of the currency
+                //swap button so people can switch the order of the currency
                 Button(
                     onClick = onSwapCurrencies,
                     modifier = Modifier.padding(vertical = 8.dp),
@@ -122,7 +122,7 @@ fun ConverterScreen(
                     Text("Swap")
                 }
 
-                // dropdown for picking which currency to convert TO
+                //dropdown for picking which currency to convert TO
                 ExposedDropdownMenuBox(
                     expanded = toExpanded,
                     onExpandedChange = { toExpanded = it }
@@ -157,8 +157,8 @@ fun ConverterScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // this card shows the conversion result
-        // i used primaryContainer color to make it stand out
+        //this card shows the conversion result
+        //i used primaryContainer color to make it stand out
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(
@@ -176,7 +176,7 @@ fun ConverterScreen(
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                // format to 2 decimal places so it looks nice
+                //format to 2 decimal places so it looks nice
                 Text(
                     text = String.format("%.2f %s", result, toCurrency),
                     fontSize = 32.sp,
@@ -188,8 +188,8 @@ fun ConverterScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // button to save this currency pair to favorites
-        // uses room database to store it
+        //button to save this currency pair to favorites
+        //uses room database to store it
         Button(
             onClick = onAddToFavorites,
             modifier = Modifier.fillMaxWidth(),
@@ -207,7 +207,7 @@ fun ConverterScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // shows when rates were last updated
+        //shows when rates were last updated
         Text(
             text = "Rates updated today",
             fontSize = 12.sp,

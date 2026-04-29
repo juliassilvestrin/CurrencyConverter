@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.Flow
 interface FavoritePairDao {
 
     //get all favorite pairs from the database
-    //returns a flow so the ui  can updats auto when data changes
+    //returns a flow
     @Query("SELECT * FROM favorite_pairs")
     fun getAllFavorites(): Flow<List<FavoritePair>>
 

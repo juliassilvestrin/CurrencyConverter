@@ -22,17 +22,17 @@ import com.example.currencygo.data.CurrencyRepository
 import com.example.currencygo.ui.*
 import com.example.currencygo.ui.theme.CurrencyGoTheme
 
-// bottom navigation
+//everything gets connected here
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // set up all the dependencies
+        //services c
         val apiService = CurrencyApiService()
         val database = AppDatabase.getDatabase(this)
         val repository = CurrencyRepository(apiService, database.favoritePairDao())
-
+        //pas repo to the app
         setContent {
             CurrencyGoTheme {
                 CurrencyGoApp(repository)
@@ -41,19 +41,18 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// composable with the bottom nav and the screens i have
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CurrencyGoApp(repository: CurrencyRepository) {
-    // create the viewmodel with our factory
+    //use the factrory to create the viewmodel with the repository
     val viewModel: CurrencyViewModel = viewModel(
         factory = ViewModelCreate(repository)
     )
 
-    // navigation controller
+    //navigation controller
     val navController = rememberNavController()
 
-    // collect all the state from viewmodel
+    //collect all the state from viewmodel
     val currencies by viewModel.currencies.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val error by viewModel.error.collectAsState()
@@ -63,7 +62,8 @@ fun CurrencyGoApp(repository: CurrencyRepository) {
     val result by viewModel.result.collectAsState()
     val favorites by viewModel.favorites.collectAsState()
 
-    // nav items
+    //nav items
+    //route icon label
     val navItems = listOf(
         Triple(Routes.CONVERTER, Icons.Default.Home, "Convert"),
         Triple(Routes.CURRENCY_LIST, Icons.Default.List, "Currencies"),
@@ -84,7 +84,6 @@ fun CurrencyGoApp(repository: CurrencyRepository) {
                         label = { Text(label) },
                         selected = currentDestination?.hierarchy?.any { it.route == route } == true,
                         onClick = {
-                            // simple navigation without popUpTo to avoid crash
                             navController.navigate(route) {
                                 launchSingleTop = true
                                 restoreState = true
@@ -95,15 +94,14 @@ fun CurrencyGoApp(repository: CurrencyRepository) {
             }
         }
     ) { innerPadding ->
-        // nav host always exists so graph is set before clicking nav items
         NavHost(
             navController = navController,
-            startDestination = Routes.CONVERTER,
-            modifier = Modifier.padding(innerPadding)
+            startDestination = Routes.CONVERTER, //show converter screen when open app
+            modifier = Modifier.padding(innerPadding) //so nothing goes under the nav
         ) {
-            // converter screen
+            //converter screen
             composable(Routes.CONVERTER) {
-                // show loading or error or the actual screen
+                //show loading or error or the actual screen
                 if (isLoading) {
                     Box(
                         modifier = Modifier.fillMaxSize(),
@@ -118,7 +116,7 @@ fun CurrencyGoApp(repository: CurrencyRepository) {
                     ) {
                         Text("Error: $error")
                     }
-                } else {
+                } else { //pass al data
                     ConverterScreen(
                         currencies = currencies,
                         fromCurrency = fromCurrency,
@@ -134,7 +132,9 @@ fun CurrencyGoApp(repository: CurrencyRepository) {
                 }
             }
 
-            // currency list screen
+            //get data and callbacks(viewmodel) tio updated data when suer
+
+            //currency list screen
             composable(Routes.CURRENCY_LIST) {
                 CurrencyListScreen(
                     currencies = currencies,
@@ -144,7 +144,7 @@ fun CurrencyGoApp(repository: CurrencyRepository) {
                 )
             }
 
-            // currency detail screen
+            //currency detail screen
             composable(Routes.CURRENCY_DETAIL) { backStackEntry ->
                 val code = backStackEntry.arguments?.getString("code") ?: ""
                 val currency = currencies.find { it.code == code }
@@ -154,12 +154,12 @@ fun CurrencyGoApp(repository: CurrencyRepository) {
                 )
             }
 
-            // favorites screen
+            //favorites screen
             composable(Routes.FAVORITES) {
                 FavoritesScreen(
                     favorites = favorites,
                     onFavoriteClick = { favorite ->
-                        // load the favorite pair into converter and go there
+                        //load the favorite pair into converter and go there
                         viewModel.loadFavoritePair(favorite)
                         navController.navigate(Routes.CONVERTER)
                     },
@@ -169,10 +169,10 @@ fun CurrencyGoApp(repository: CurrencyRepository) {
                 )
             }
 
-            // settings screen
+            //settings screen
             composable(Routes.SETTINGS) {
                 SettingsScreen(
-                    currencies = currencies,
+                    currencies = currencies, // for the dropdown
                     defaultCurrency = fromCurrency,
                     onDefaultCurrencyChange = { viewModel.setFromCurrency(it) }
                 )

@@ -2,22 +2,22 @@ package com.example.currencygo.data
 
 import kotlinx.serialization.Serializable
 
-// this is the data class that holds info about each currency
-// serializable means it can be converted from json (from the api)
+//this is the data class that holds info about each currency
+//converting json to kotlin
 @Serializable
 data class Currency(
-    // the currency code like USD, EUR, GBP
+    //currency code
     val code: String,
-    // the full name like US Dollar, Euro
+    //the full name
     val name: String,
-    // the exchange rate compared to the base currency
+    //the exchange rate but compared to the base currency
     val rate: Double,
-    // the country code for the flag image (like "us" for USA)
+    //the country code for the flag image (other api)
     val countryCode: String
 )
 
-// this is what the api actually returns
-// it has the base currency and a map of all the rates
+//api returns:
+//it has the base currency and a map of all the rates
 @Serializable
 data class ExchangeRateResponse(
     val base: String,

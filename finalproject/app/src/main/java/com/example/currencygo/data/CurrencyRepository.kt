@@ -4,7 +4,11 @@ import kotlinx.coroutines.flow.Flow
 
 
 //this file talks to both the api and the database
-//the viewmodel only talks to this, not directly to api or database
+//view model only taks to this!!!
+//functions
+
+
+//for internet and database calls
 class CurrencyRepository(
     private val apiService: CurrencyApiService,
     private val favoritePairDao: FavoritePairDao
